@@ -1,0 +1,304 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Dumper Jobs MVP</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="brand-lockup">
+        <div class="brand-mark">CT</div>
+        <div>
+          <p class="eyebrow">First launch MVP</p>
+          <h1>All In One Construction Tech</h1>
+        </div>
+      </div>
+      <div class="top-actions">
+        <span class="launch-pill">Dumper marketplace live demo</span>
+        <button id="resetBtn" class="ghost-btn" type="button">Reset demo</button>
+      </div>
+    </header>
+
+    <main class="app-shell">
+      <section class="launch-hero" aria-label="Launch summary">
+        <div class="launch-copy">
+          <p class="eyebrow">Launch only what earns trust first</p>
+          <h2>Contractors post dumper jobs for mineral, coal, and government construction sites. Verified owners accept, track, complete, get paid, and earn ratings.</h2>
+        </div>
+        <div class="launch-stats">
+          <article>
+            <span>01</span>
+            <strong>Verify supply</strong>
+            <p>Dumper owners and vehicles are checked before accepting jobs.</p>
+          </article>
+          <article>
+            <span>02</span>
+            <strong>Move trips</strong>
+            <p>Live location and trip completion keep both sides aligned.</p>
+          </article>
+          <article>
+            <span>03</span>
+            <strong>Close payment</strong>
+            <p>Online payment and reviews complete the job loop.</p>
+          </article>
+        </div>
+      </section>
+
+      <nav class="tabs" aria-label="MVP sections">
+        <button class="tab active" type="button" data-tab="registration">Registration</button>
+        <button class="tab" type="button" data-tab="jobs">Jobs</button>
+        <button class="tab" type="button" data-tab="trip">Trip</button>
+        <button class="tab" type="button" data-tab="payments">Payments</button>
+        <button class="tab" type="button" data-tab="reviews">Reviews</button>
+        <button class="tab" type="button" data-tab="expansion">Expansion</button>
+        <button class="tab" type="button" data-tab="admin">Admin</button>
+      </nav>
+
+      <section id="registration" class="panel active">
+        <div class="panel-heading">
+          <div>
+            <p class="eyebrow">Step 1</p>
+            <h2>Register both sides of the marketplace</h2>
+          </div>
+          <span class="badge">Launch flow</span>
+        </div>
+        <div class="grid two">
+          <form id="contractorForm" class="form-card">
+            <h2>Contractor registration</h2>
+            <label>
+              Name
+              <input name="name" required placeholder="Ravi Construction">
+            </label>
+            <label>
+              Phone
+              <input name="phone" required placeholder="+91 98765 43210">
+            </label>
+            <label>
+              Work city
+              <input name="city" required placeholder="Pune">
+            </label>
+            <button type="submit">Register contractor</button>
+          </form>
+
+          <form id="ownerForm" class="form-card">
+            <h2>Dumper owner registration</h2>
+            <label>
+              Owner name
+              <input name="name" required placeholder="Amit Transport">
+            </label>
+            <label>
+              Phone
+              <input name="phone" required placeholder="+91 99887 77665">
+            </label>
+            <label>
+              Vehicle number
+              <input name="vehicle" required placeholder="MH12 AB 1234">
+            </label>
+            <button type="submit">Register owner</button>
+          </form>
+        </div>
+
+        <div class="grid two data-area">
+          <article>
+            <h3>Contractors</h3>
+            <div id="contractorList" class="list"></div>
+          </article>
+          <article>
+            <h3>Dumper owners</h3>
+            <div id="ownerList" class="list"></div>
+          </article>
+        </div>
+      </section>
+
+      <section id="jobs" class="panel">
+        <div class="panel-heading">
+          <div>
+            <p class="eyebrow">Step 2</p>
+            <h2>Post site jobs and let verified owners respond</h2>
+          </div>
+          <span class="badge">Marketplace</span>
+        </div>
+        <div class="site-strip" aria-label="Launch site categories">
+          <article>
+            <span>Mineral</span>
+            <strong>Mineral site</strong>
+          </article>
+          <article>
+            <span>Coal</span>
+            <strong>Coal site</strong>
+          </article>
+          <article>
+            <span>Government</span>
+            <strong>Government construction site</strong>
+          </article>
+        </div>
+        <div class="grid two">
+          <form id="jobForm" class="form-card">
+            <h2>Job posting</h2>
+            <label>
+              Contractor
+              <select name="contractorId" id="jobContractor" required></select>
+            </label>
+            <label>
+              Site type
+              <select name="siteType" required>
+                <option value="Mineral site">Mineral site</option>
+                <option value="Coal site">Coal site</option>
+                <option value="Government construction site">Government construction site</option>
+              </select>
+            </label>
+            <label>
+              Pickup
+              <input name="pickup" required placeholder="Wagholi">
+            </label>
+            <label>
+              Drop
+              <input name="drop" required placeholder="Hinjewadi">
+            </label>
+            <label>
+              Material
+              <input name="material" required placeholder="Sand">
+            </label>
+            <label>
+              Price
+              <input name="price" required type="number" min="1" placeholder="6500">
+            </label>
+            <button type="submit">Post job</button>
+          </form>
+
+          <article>
+            <h2>Accept/reject jobs</h2>
+            <div id="jobList" class="list"></div>
+          </article>
+        </div>
+      </section>
+
+      <section id="trip" class="panel">
+        <div class="panel-heading">
+          <div>
+            <p class="eyebrow">Step 3</p>
+            <h2>Track trips from pickup to completion</h2>
+          </div>
+          <span class="badge">Operations</span>
+        </div>
+        <div class="grid two">
+          <article class="map-card">
+            <h2>Live location tracking</h2>
+            <div class="route">
+              <div id="truckMarker" class="truck">Truck</div>
+            </div>
+            <p id="locationText" class="status-text">No active trip yet.</p>
+            <div class="button-row">
+              <button id="startTrackingBtn" type="button">Start tracking</button>
+              <button id="completeTripBtn" type="button">Complete trip</button>
+            </div>
+          </article>
+
+          <article>
+            <h2>Trip status</h2>
+            <div id="tripList" class="list"></div>
+          </article>
+        </div>
+      </section>
+
+      <section id="payments" class="panel">
+        <div class="panel-heading">
+          <div>
+            <p class="eyebrow">Step 4</p>
+            <h2>Collect payments after completed trips</h2>
+          </div>
+          <span class="badge">Revenue</span>
+        </div>
+        <article>
+          <h2>Online payments</h2>
+          <div id="paymentList" class="list"></div>
+        </article>
+      </section>
+
+      <section id="reviews" class="panel">
+        <div class="panel-heading">
+          <div>
+            <p class="eyebrow">Step 5</p>
+            <h2>Build trust with ratings and reviews</h2>
+          </div>
+          <span class="badge">Quality</span>
+        </div>
+        <div class="grid two">
+          <form id="reviewForm" class="form-card">
+            <h2>Ratings and reviews</h2>
+            <label>
+              Completed job
+              <select name="jobId" id="reviewJob" required></select>
+            </label>
+            <label>
+              Rating
+              <select name="rating" required>
+                <option value="5">5 - Excellent</option>
+                <option value="4">4 - Good</option>
+                <option value="3">3 - Average</option>
+                <option value="2">2 - Poor</option>
+                <option value="1">1 - Bad</option>
+              </select>
+            </label>
+            <label>
+              Review
+              <textarea name="comment" rows="4" required placeholder="Fast delivery and clear communication"></textarea>
+            </label>
+            <button type="submit">Submit review</button>
+          </form>
+
+          <article>
+            <h2>Recent reviews</h2>
+            <div id="reviewList" class="list"></div>
+          </article>
+        </div>
+      </section>
+
+      <section id="expansion" class="panel">
+        <div class="panel-heading">
+          <div>
+            <p class="eyebrow">Step 6</p>
+            <h2>Expand after dumper traction</h2>
+          </div>
+          <span class="badge">Next phase</span>
+        </div>
+        <article>
+          <h2>Post-traction equipment expansion</h2>
+          <p class="status-text">Add these categories after the dumper flow has steady contractor demand, verified supply, completed trips, and successful payments.</p>
+          <div id="expansionList" class="equipment-grid"></div>
+        </article>
+      </section>
+
+      <section id="admin" class="panel">
+        <div class="panel-heading">
+          <div>
+            <p class="eyebrow">Control room</p>
+            <h2>Admin dashboard for launch operations</h2>
+          </div>
+          <span class="badge">Admin</span>
+        </div>
+        <div class="stats">
+          <article><strong id="statContractors">0</strong><span>Contractors</span></article>
+          <article><strong id="statOwners">0</strong><span>Owners</span></article>
+          <article><strong id="statJobs">0</strong><span>Jobs</span></article>
+          <article><strong id="statRevenue">0</strong><span>Paid revenue</span></article>
+        </div>
+
+        <div class="grid two data-area">
+          <article>
+            <h2>Vehicle verification</h2>
+            <div id="verificationList" class="list"></div>
+          </article>
+          <article>
+            <h2>Admin dashboard</h2>
+            <div id="adminJobList" class="list"></div>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>

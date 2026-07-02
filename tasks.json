@@ -1,0 +1,28 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Check JavaScript",
+      "type": "shell",
+      "command": "node",
+      "args": [
+        "--check",
+        "app.js"
+      ],
+      "group": "test",
+      "problemMatcher": []
+    },
+    {
+      "label": "Run Local Server",
+      "type": "shell",
+      "command": "python",
+      "args": [
+        "-m",
+        "http.server",
+        "5500"
+      ],
+      "isBackground": true,
+      "problemMatcher": []
+    }
+  ]
+}

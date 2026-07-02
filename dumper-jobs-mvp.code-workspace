@@ -1,0 +1,20 @@
+{
+  "folders": [
+    {
+      "name": "Dumper Jobs MVP",
+      "path": "."
+    }
+  ],
+  "settings": {
+    "editor.formatOnSave": true,
+    "files.autoSave": "afterDelay",
+    "files.autoSaveDelay": 1000
+  },
+  "extensions": {
+    "recommendations": [
+      "ritwickdey.LiveServer",
+      "dbaeumer.vscode-eslint",
+      "esbenp.prettier-vscode"
+    ]
+  }
+}
